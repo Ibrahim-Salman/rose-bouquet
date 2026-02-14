@@ -20,74 +20,115 @@ html, body {
   font-family: Arial, sans-serif;
 }
 
-canvas {
-  background: transparent;
+/* SVG animation */
+svg {
+  width: 320px;
 }
 
+/* Outline animation */
+.draw path {
+  fill: transparent;
+  stroke: #222;
+  stroke-width: 2;
+  stroke-dasharray: 1000;
+  stroke-dashoffset: 1000;
+  animation: draw 4s ease forwards;
+}
+
+@keyframes draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Fill animation */
+.fill {
+  animation: fillColor 2s ease forwards;
+  animation-delay: 4s;
+}
+
+@keyframes fillColor {
+  to {
+    fill: currentColor;
+  }
+}
+
+/* Text */
 .note {
-  margin-top: 20px;
+  margin-top: 25px;
   font-size: 1.8em;
   color: #c2185b;
   opacity: 0;
-  transition: opacity 2s ease;
+  animation: fadeIn 2s ease forwards;
+  animation-delay: 6s;
+}
+
+@keyframes fadeIn {
+  to { opacity: 1; }
 }
 </style>
 </head>
 
 <body>
 
-<canvas id="canvas" width="300" height="400"></canvas>
+<svg class="draw" viewBox="0 0 300 450">
 
-<div class="note" id="note">
+  <!-- Wrap -->
+  <path class="fill" style="color:#d2a679"
+        d="M60 200 L240 200 L190 380 L110 380 Z" />
+
+  <!-- Ribbon -->
+  <path class="fill" style="color:#f48fb1"
+        d="M130 350 C100 330, 100 390, 150 370
+           C200 390, 200 330, 170 350 Z" />
+
+  <!-- Stems -->
+  <path d="M150 200 L150 380" />
+  <path d="M130 200 L130 380" />
+  <path d="M170 200 L170 380" />
+
+  <!-- Leaves -->
+  <path class="fill" style="color:#2e7d32"
+        d="M100 180 C60 150, 120 140, 120 190 Z" />
+  <path class="fill" style="color:#2e7d32"
+        d="M200 180 C240 150, 180 140, 180 190 Z" />
+
+  <!-- Roses (spirals) -->
+  <path class="fill" style="color:#d32f2f"
+        d="M150 150
+           m -20, 0
+           a 20,20 0 1,0 40,0
+           a 20,20 0 1,0 -40,0" />
+
+  <path class="fill" style="color:#d32f2f"
+        d="M110 170
+           m -15, 0
+           a 15,15 0 1,0 30,0
+           a 15,15 0 1,0 -30,0" />
+
+  <path class="fill" style="color:#d32f2f"
+        d="M190 170
+           m -15, 0
+           a 15,15 0 1,0 30,0
+           a 15,15 0 1,0 -30,0" />
+
+  <path class="fill" style="color:#d32f2f"
+        d="M130 130
+           m -15, 0
+           a 15,15 0 1,0 30,0
+           a 15,15 0 1,0 -30,0" />
+
+  <path class="fill" style="color:#d32f2f"
+        d="M170 130
+           m -15, 0
+           a 15,15 0 1,0 30,0
+           a 15,15 0 1,0 -30,0" />
+
+</svg>
+
+<div class="note">
   Anything for you, Love &lt;3
 </div>
-
-<script>
-const canvas = document.getElementById("canvas");
-const ctx = canvas.getContext("2d");
-
-ctx.lineWidth = 3;
-ctx.lineCap = "round";
-
-let step = 0;
-
-function drawStem(yStart, yEnd) {
-  ctx.strokeStyle = "green";
-  ctx.beginPath();
-  ctx.moveTo(150, yStart);
-  ctx.lineTo(150, yEnd);
-  ctx.stroke();
-}
-
-function drawRose(x, y, radius) {
-  ctx.strokeStyle = "#d32f2f";
-  ctx.beginPath();
-  ctx.arc(x, y, radius, 0, Math.PI * 2);
-  ctx.stroke();
-}
-
-function animate() {
-  step++;
-
-  if (step < 60) {
-    drawStem(350 - step, 350);
-  }
-
-  if (step === 80) drawRose(150, 220, 25);
-  if (step === 100) drawRose(110, 250, 20);
-  if (step === 120) drawRose(190, 250, 20);
-
-  if (step === 160) {
-    document.getElementById("note").style.opacity = 1;
-  }
-
-  if (step < 200) {
-    requestAnimationFrame(animate);
-  }
-}
-
-animate();
-</script>
 
 </body>
 </html>

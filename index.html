@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,86 +7,86 @@
 
 <style>
 html, body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    overflow: hidden; /* no scrolling */
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #fff0f5;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  font-family: Arial, sans-serif;
 }
 
-body {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background: #fff0f5;
-    font-family: Arial, sans-serif;
-    text-align: center;
+canvas {
+  background: transparent;
 }
 
-/* Bouquet Container */
-.bouquet {
-    position: relative;
-    width: 200px;
-    height: 250px;
-}
-
-/* Roses */
-.rose {
-    width: 60px;
-    height: 60px;
-    background: radial-gradient(circle, #ff4d6d 40%, #c2185b 70%);
-    border-radius: 50%;
-    position: absolute;
-}
-
-/* Rose Positions */
-.rose:nth-child(1) { top: 0; left: 70px; }
-.rose:nth-child(2) { top: 40px; left: 20px; }
-.rose:nth-child(3) { top: 40px; left: 120px; }
-.rose:nth-child(4) { top: 90px; left: 60px; }
-
-/* Stems */
-.stem {
-    width: 4px;
-    height: 120px;
-    background: green;
-    position: absolute;
-    top: 110px;
-}
-
-.stem:nth-child(5) { left: 98px; }
-.stem:nth-child(6) { left: 48px; }
-.stem:nth-child(7) { left: 148px; }
-.stem:nth-child(8) { left: 88px; }
-
-/* Note */
 .note {
-    margin-top: 30px;
-    font-size: 1.8em;
-    color: #d32f2f;
-    font-weight: bold;
+  margin-top: 20px;
+  font-size: 1.8em;
+  color: #c2185b;
+  opacity: 0;
+  transition: opacity 2s ease;
 }
 </style>
 </head>
 
 <body>
 
-<div>
-    <div class="bouquet">
-        <div class="rose"></div>
-        <div class="rose"></div>
-        <div class="rose"></div>
-        <div class="rose"></div>
+<canvas id="canvas" width="300" height="400"></canvas>
 
-        <div class="stem"></div>
-        <div class="stem"></div>
-        <div class="stem"></div>
-        <div class="stem"></div>
-    </div>
-
-    <div class="note">
-        Anything for you, Love &lt;3
-    </div>
+<div class="note" id="note">
+  Anything for you, Love &lt;3
 </div>
+
+<script>
+const canvas = document.getElementById("canvas");
+const ctx = canvas.getContext("2d");
+
+ctx.lineWidth = 3;
+ctx.lineCap = "round";
+
+let step = 0;
+
+function drawStem(yStart, yEnd) {
+  ctx.strokeStyle = "green";
+  ctx.beginPath();
+  ctx.moveTo(150, yStart);
+  ctx.lineTo(150, yEnd);
+  ctx.stroke();
+}
+
+function drawRose(x, y, radius) {
+  ctx.strokeStyle = "#d32f2f";
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.stroke();
+}
+
+function animate() {
+  step++;
+
+  if (step < 60) {
+    drawStem(350 - step, 350);
+  }
+
+  if (step === 80) drawRose(150, 220, 25);
+  if (step === 100) drawRose(110, 250, 20);
+  if (step === 120) drawRose(190, 250, 20);
+
+  if (step === 160) {
+    document.getElementById("note").style.opacity = 1;
+  }
+
+  if (step < 200) {
+    requestAnimationFrame(animate);
+  }
+}
+
+animate();
+</script>
 
 </body>
 </html>

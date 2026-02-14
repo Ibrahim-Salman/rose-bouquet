@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For You</title>
+
+<style>
+html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    overflow: hidden; /* no scrolling */
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff0f5;
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+/* Bouquet Container */
+.bouquet {
+    position: relative;
+    width: 200px;
+    height: 250px;
+}
+
+/* Roses */
+.rose {
+    width: 60px;
+    height: 60px;
+    background: radial-gradient(circle, #ff4d6d 40%, #c2185b 70%);
+    border-radius: 50%;
+    position: absolute;
+}
+
+/* Rose Positions */
+.rose:nth-child(1) { top: 0; left: 70px; }
+.rose:nth-child(2) { top: 40px; left: 20px; }
+.rose:nth-child(3) { top: 40px; left: 120px; }
+.rose:nth-child(4) { top: 90px; left: 60px; }
+
+/* Stems */
+.stem {
+    width: 4px;
+    height: 120px;
+    background: green;
+    position: absolute;
+    top: 110px;
+}
+
+.stem:nth-child(5) { left: 98px; }
+.stem:nth-child(6) { left: 48px; }
+.stem:nth-child(7) { left: 148px; }
+.stem:nth-child(8) { left: 88px; }
+
+/* Note */
+.note {
+    margin-top: 30px;
+    font-size: 1.8em;
+    color: #d32f2f;
+    font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div>
+    <div class="bouquet">
+        <div class="rose"></div>
+        <div class="rose"></div>
+        <div class="rose"></div>
+        <div class="rose"></div>
+
+        <div class="stem"></div>
+        <div class="stem"></div>
+        <div class="stem"></div>
+        <div class="stem"></div>
+    </div>
+
+    <div class="note">
+        Anything for you, Love &lt;3
+    </div>
+</div>
+
+</body>
+</html>
